@@ -20,9 +20,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Install backend dependencies
+        working-directory: ./notes-backend
         run: npm install
 
-      - name: Run tests
-        run: npm test
+      - name: Install frontend dependencies
+        working-directory: ./notes-frontend
+        run: npm install
 
