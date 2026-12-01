@@ -18,7 +18,7 @@ function App() {
     (state: RootState) => state.notes.status === "loading",
   );
   const [newNote, setNewNote] = useState("");
-  const [newCategory, setNewCategory] = useState("Personnel");
+  const [newCategory, setNewCategory] = useState("PERSONAL");
   const [selectedCategory, setSelectedCategory] = useState("Tous");
   const [showAll, setShowAll] = useState(true);
   const [error, setError] = useState("");
@@ -54,7 +54,7 @@ function App() {
       });
       dispatch(noteAdded(createdNote));
       setNewNote("");
-      setNewCategory("Personnel");
+      setNewCategory("PERSONAL");
       setError("");
     } catch {
       setError("Impossible d’ajouter la note.");
@@ -94,12 +94,11 @@ const toggleCompleted = async (note: NoteData) => {
   const visibleNotes = notes.filter((note) => {
   const matchesImportance = showAll || note.important;
 
-  const matchesCategory =
-    selectedCategory === "Tous" ||
-    (note.category || "Personnel") === selectedCategory;
-
-  return matchesImportance && matchesCategory;
-});
+    const matchesCategory =
+      selectedCategory === "Tous" ||
+      note.category === selectedCategory;
+    return matchesImportance && matchesCategory;
+  });
 
   return (
     <main className="notes-app">
@@ -127,11 +126,10 @@ const toggleCompleted = async (note: NoteData) => {
           value={newCategory}
           onChange={(event) => setNewCategory(event.target.value)}
         >
-          <option value="Travail">Travail</option>
-          <option value="École">École</option>
-          <option value="Personnel">Personnel</option>
-          <option value="Urgent">Urgent</option>
-</select>
+          <option value="WORK">Travail</option>
+          <option value="SCHOOL">École</option>
+          <option value="PERSONAL">Personnel</option>
+        </select>
         <p>
           {newNote.length}/100 caractères
         </p>
@@ -166,10 +164,9 @@ const toggleCompleted = async (note: NoteData) => {
             onChange={(event) => setSelectedCategory(event.target.value)}
           >
             <option value="Tous">Toutes les catégories</option>
-            <option value="Travail">Travail</option>
-            <option value="École">École</option>
-            <option value="Personnel">Personnel</option>
-            <option value="Urgent">Urgent</option>
+            <option value="WORK">Travail</option>
+            <option value="SCHOOL">École</option>
+            <option value="PERSONAL">Personnel</option>
           </select>
         </div>
         <div className="notes-toolbar">

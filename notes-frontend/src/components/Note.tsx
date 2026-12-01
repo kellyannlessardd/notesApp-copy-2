@@ -26,12 +26,13 @@ function Note({
 </label>
         {note.content}
         <span
-          className={`category-badge category-${(note.category || "Personnel") === "École"
-      ? "ecole"
-      : (note.category || "Personnel").toLowerCase()
-  }`}
->
-  {note.category || "Personnel"}
+          className={`category-badge category-${(note.category || "PERSONAL").toLowerCase()}`}
+        >
+          {{
+            PERSONAL: "Personnel",
+            SCHOOL: "École",
+            WORK: "Travail",
+          }[note.category || "PERSONAL"] || note.category}
         </span>
         
         {note.important && <span className="note-badge">Importante</span>}
